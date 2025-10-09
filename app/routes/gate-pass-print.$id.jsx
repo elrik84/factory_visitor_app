@@ -224,191 +224,217 @@ export default function PrintGatePass() {
             </div>
           </div>
 
-          {/* Gate Pass Document */}
-          <div id="gate-pass-document" className="gate-pass-card bg-white shadow-lg rounded-lg overflow-hidden border-2 border-gray-200">
-            {/* Header */}
-            <div className="bg-blue-600 text-white px-8 py-6">
-              <div className="flex justify-between items-center">
-                <div>
-                  <h1 className="text-3xl font-bold">VISITOR GATE PASS</h1>
-                  <p className="text-blue-100 mt-1">Factory Security Access Document</p>
+          {/* Professional Visitor Gate Pass Document */}
+          <div id="gate-pass-document" className="gate-pass-card bg-white shadow-lg mx-auto border-2 border-gray-300" style={{
+            width: '8.5in',
+            minHeight: '11in',
+            padding: '0.5in'
+          }}>
+            {/* Header Section */}
+            <div className="border-b-4 border-blue-600 pb-6 mb-6">
+              <div className="flex justify-between items-start">
+                <div className="flex-1">
+                  <h1 className="text-4xl font-bold text-blue-600 mb-2">VISITOR GATE PASS</h1>
+                  <p className="text-lg text-gray-700 font-medium">Factory Security Access Document</p>
+                  <p className="text-sm text-gray-600 mt-1">Sial Manufacturers - Sandila, Uttar Pradesh</p>
                 </div>
                 <div className="text-right">
-                  <div className="bg-white text-blue-600 px-4 py-2 rounded-lg font-bold text-lg">
-                    #{gatePass.id.slice(-6)}
+                  <div className="bg-blue-600 text-white px-6 py-3 rounded-lg mb-2">
+                    <p className="text-sm font-medium">Gate Pass No.</p>
+                    <p className="text-xl font-bold">#{gatePass.id.slice(-8).toUpperCase()}</p>
                   </div>
-                  <p className="text-blue-100 text-sm mt-1">Gate Pass ID</p>
+                  <p className="text-sm text-gray-600">Date: {formatDate(gatePass.date)}</p>
+                  <p className="text-sm text-gray-600">Time: {formatTime(gatePass.timeIn)}</p>
                 </div>
               </div>
             </div>
 
-            {/* Main Content */}
-            <div className="p-8">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                {/* Visitor Information */}
-                <div className="lg:col-span-2 space-y-6">
-                  <div>
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 border-b-2 border-blue-200 pb-2">
-                      Visitor Information
-                    </h2>
+            {/* Main Content Grid */}
+            <div className="grid grid-cols-3 gap-8 mb-8">
+              {/* Visitor Information Section */}
+              <div className="col-span-2">
+                <div className="p-6 rounded-lg border border-gray-300 mb-6">
+                  <h2 className="text-xl font-bold text-gray-800 mb-4 border-b-1 border-gray-300">
+                    VISITOR INFORMATION
+                  </h2>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-600 mb-1">Full Name</label>
-                        <p className="text-lg font-semibold text-gray-900">{gatePass.visitor.fullName}</p>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-600 mb-1">Mobile Number</label>
-                        <p className="text-lg font-semibold text-gray-900">{gatePass.visitor.mobileNumber}</p>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-600 mb-1">ID Type</label>
-                        <p className="text-lg font-semibold text-gray-900">{gatePass.visitor.identificationType}</p>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-600 mb-1">ID Number</label>
-                        <p className="text-lg font-semibold text-gray-900">{gatePass.visitor.identificationNumber}</p>
-                      </div>
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-600 mb-1">Full Name</label>
+                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1">
+                        {gatePass.visitor.fullName}
+                      </p>
                     </div>
-
-                    <div className="mt-4">
-                      <label className="block text-sm font-medium text-gray-600 mb-1">Address</label>
-                      <p className="text-lg text-gray-900">{gatePass.visitor.address}</p>
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-600 mb-1">Mobile Number</label>
+                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1">
+                        {gatePass.visitor.mobileNumber}
+                      </p>
                     </div>
                   </div>
 
-                  {/* Visit Details */}
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-600 mb-1">ID Type</label>
+                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1">
+                        {gatePass.visitor.identificationType}
+                      </p>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-600 mb-1">ID Number</label>
+                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1">
+                        {gatePass.visitor.identificationNumber}
+                      </p>
+                    </div>
+                  </div>
+
                   <div>
-                    <h2 className="text-xl font-semibold text-gray-900 mb-4 border-b-2 border-blue-200 pb-2">
-                      Visit Details
-                    </h2>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-600 mb-1">Date of Visit</label>
-                        <p className="text-lg font-semibold text-gray-900">{formatDate(gatePass.date)}</p>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-600 mb-1">Time In</label>
-                        <p className="text-lg font-semibold text-gray-900">{formatTime(gatePass.timeIn)}</p>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-600 mb-1">Person to Meet</label>
-                        <p className="text-lg font-semibold text-gray-900">{gatePass.personnel.name}</p>
-                        <p className="text-sm text-gray-600">{gatePass.personnel.designation}, {gatePass.personnel.department}</p>
-                      </div>
-
-                      <div>
-                        <label className="block text-sm font-medium text-gray-600 mb-1">Status</label>
-                        <span className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${gatePass.status === 'ACTIVE'
-                          ? 'bg-green-100 text-green-800'
-                          : 'bg-gray-100 text-gray-800'
-                          }`}>
-                          {gatePass.status}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="mt-4">
-                      <label className="block text-sm font-medium text-gray-600 mb-1">Purpose of Visit</label>
-                      <p className="text-lg text-gray-900">{gatePass.purposeOfVisit}</p>
-                    </div>
+                    <label className="block text-sm font-semibold text-gray-600 mb-1">Address</label>
+                    <p className="text-lg text-gray-900 pb-1">
+                      {gatePass.visitor.address}
+                    </p>
                   </div>
                 </div>
 
-                {/* Photo and QR Code Section */}
-                <div className="space-y-6">
-                  {/* Visitor Photo */}
+                {/* Visit Details Section */}
+                <div className=" p-6 rounded-lg border border-gray-300">
+                  <h2 className="text-xl font-bold text-gray-800 mb-4 border-b-1 border-gray-300">
+                    VISIT DETAILS
+                  </h2>
+
+                  {/* <div className="grid grid-cols-2 gap-4 mb-4"> */}
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-3">Visitor Photo</h3>
-                    <div className="border-2 border-gray-300 rounded-lg p-4 bg-gray-50">
-                      {gatePass.visitor.photo ? (
-                        <img
-                          src={gatePass.visitor.photo}
-                          alt="Visitor"
-                          className="w-full h-48 object-cover rounded-lg"
-                        />
-                      ) : (
-                        <div className="w-full h-48 bg-gray-200 rounded-lg flex items-center justify-center">
-                          <div className="text-center text-gray-500">
-                            <svg className="mx-auto h-12 w-12 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                            </svg>
-                            <p className="text-sm">No Photo</p>
-                          </div>
+                    <label className="block text-sm font-semibold text-gray-600 mb-1">Person to Meet</label>
+                    <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1">
+                      {gatePass.personnel ? gatePass.personnel.name : 'N/A'}
+                    </p>
+                    {/* {gatePass.personnel && (
+                        <p className="text-sm text-gray-600 mt-1">
+                          {gatePass.personnel.designation}, {gatePass.personnel.department}
+                        </p>
+                      )} */}
+                  </div>
+                  {/* <div>
+                      <label className="block text-sm font-semibold text-gray-600 mb-1">Status</label>
+                      <span className={`inline-flex px-4 py-2 rounded-full text-sm font-bold ${gatePass.status === 'ACTIVE'
+                        ? 'bg-green-100 text-green-800 border border-green-300'
+                        : 'bg-gray-100 text-gray-800 border border-gray-300'
+                        }`}>
+                        {gatePass.status}
+                      </span>
+                    </div> */}
+                  {/* </div> */}
+
+                  <div className="mt-4">
+                    <label className="block text-sm font-semibold text-gray-600 mb-1">Purpose of Visit</label>
+                    <p className="text-lg text-gray-900 border-b border-gray-300 pb-1">
+                      {gatePass.purposeOfVisit}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Photo Section */}
+              <div className="col-span-1">
+                <div className="text-center">
+                  {/* <h3 className="text-lg font-bold text-gray-800 mb-4">VISITOR PHOTO</h3> */}
+                  <div className="border-2 border-gray-400 bg-white p-2 mb-4" style={{
+                    width: '100%',
+                    height: 'auto',
+                    aspectRatio: '1 / 1.2',
+                  }}>
+                    {gatePass.visitor.photo ? (
+                      <img
+                        src={gatePass.visitor.photo}
+                        alt="Visitor"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+                        <div className="text-center text-gray-500">
+                          <svg className="mx-auto h-16 w-16 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                          </svg>
+                          <p className="text-sm font-medium">PHOTO</p>
+                          <p className="text-xs">NOT AVAILABLE</p>
                         </div>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* QR Code Placeholder */}
-                  {/* <div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-3">Gate Pass QR Code</h3>
-                    <div className="border-2 border-gray-300 rounded-lg p-4 bg-gray-50">
-                      <div className="w-full h-32 bg-white border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
-                        <div className="text-center text-gray-500">
-                          <svg className="mx-auto h-8 w-8 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-                          </svg>
-                          <p className="text-xs">QR Code</p>
-                          <p className="text-xs">#{gatePass.id}</p>
-                        </div>
+                  {/* <div className="border-2 border-dashed border-gray-400 bg-white p-4 rounded">
+                    <div className="w-24 h-24 mx-auto bg-gray-100 border border-gray-300 flex items-center justify-center">
+                      <div className="text-center text-gray-500">
+                        <svg className="mx-auto h-8 w-8 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                        </svg>
+                        <p className="text-xs font-medium">QR CODE</p>
                       </div>
                     </div>
+                    <p className="text-xs text-gray-600 mt-2">#{gatePass.id.slice(-6)}</p>
                   </div> */}
                 </div>
               </div>
+            </div>
 
-              {/* Time Out Section */}
-              <div className="mt-8 pt-6 border-t-2 border-gray-200">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-600 mb-1">Time Out</label>
-                    <div className="border-b-2 border-gray-300 pb-2 min-h-[2rem]">
-                      {gatePass.timeOut ? (
-                        <p className="text-lg font-semibold text-gray-900">{formatTime(gatePass.timeOut)}</p>
-                      ) : (
-                        <p className="text-gray-400 italic">To be filled by security</p>
-                      )}
-                    </div>
-                  </div>
+            {/* Security Section */}
+            <div className=" border-2 border-gray-300 rounded-lg p-6 mb-6">
+              <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">
+                SECURITY CHECKPOINT
+              </h2>
 
-                  <div>
-                    <label className="block text-sm font-medium text-gray-600 mb-1">Security Signature</label>
-                    <div className="border-b-2 border-gray-300 pb-2 min-h-[2rem]">
-                      <p className="text-gray-400 italic">Signature required</p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-600 mb-1">Date</label>
-                    <div className="border-b-2 border-gray-300 pb-2 min-h-[2rem]">
-                      <p className="text-gray-400 italic">Exit date</p>
-                    </div>
+              <div className="grid grid-cols-3 gap-8">
+                <div className="text-center">
+                  <label className="block text-sm font-semibold text-gray-600 mb-2">TIME OUT</label>
+                  <div className="border-b-2 border-gray-400 pb-2 min-h-[2rem] flex items-end justify-center">
+                    {gatePass.timeOut ? (
+                      <p className="text-xl font-bold text-gray-900">{formatTime(gatePass.timeOut)}</p>
+                    ) : (
+                      <p className="text-gray-500 italic"></p>
+                    )}
                   </div>
                 </div>
-              </div>
 
-              {/* Footer */}
-              <div className="mt-8 pt-6 border-t-2 border-gray-200 text-center">
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                  <p className="text-sm text-yellow-800 font-medium">
-                    <strong>Important:</strong> This gate pass must be returned to security upon exit.
-                    Visitors must be accompanied by authorized personnel at all times.
-                  </p>
+                <div className="text-center">
+                  <label className="block text-sm font-semibold text-gray-600 mb-2">SECURITY OFFICER SIGNATURE</label>
+                  <div className="border-b-2 border-gray-400 pb-2 min-h-[2rem] flex items-end justify-center">
+                    <p className="text-gray-500 italic"></p>
+                  </div>
                 </div>
 
-                <div className="mt-4 text-xs text-gray-500">
-                  <p>Generated on: {new Date().toLocaleString('en-IN')}</p>
-                  <p>Factory Visitor Management System</p>
+                <div className="text-center">
+                  <label className="block text-sm font-semibold text-gray-600 mb-2">EXIT DATE</label>
+                  <div className="border-b-2 border-gray-400 pb-2 min-h-[2rem] flex items-end justify-center">
+                    <p className="text-gray-500 italic"></p>
+                  </div>
                 </div>
               </div>
             </div>
+
+            {/* Footer */}
+            {/* <div className="border-t-2 border-gray-300 pt-4">
+              <div className="bg-red-50 border border-red-300 rounded-lg p-4 mb-4">
+                <h3 className="text-lg font-bold text-red-800 mb-2">IMPORTANT INSTRUCTIONS:</h3>
+                <ul className="text-sm text-red-700 space-y-1">
+                  <li>• This gate pass must be returned to security upon exit</li>
+                  <li>• Visitors must be accompanied by authorized personnel at all times</li>
+                  <li>• Valid for single entry only on the date mentioned above</li>
+                  <li>• Lost passes must be reported immediately to security</li>
+                </ul>
+              </div>
+
+              <div className="flex justify-between items-center text-xs text-gray-500">
+                <div>
+                  <p><strong>Generated on:</strong> {new Date().toLocaleString('en-IN')}</p>
+                  <p><strong>System:</strong> Factory Visitor Management System v2.0</p>
+                </div>
+                <div className="text-right">
+                  <p><strong>Contact:</strong> info@sialmanufacturers.in</p>
+                  <p><strong>Emergency:</strong> +91-XXXX-XXXXXX</p>
+                </div>
+              </div>
+            </div> */}
           </div>
         </div>
       </div>
