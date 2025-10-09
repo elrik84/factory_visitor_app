@@ -347,7 +347,7 @@ export default function PrintGatePass() {
                   </div>
 
                   {/* QR Code Placeholder */}
-                  <div>
+                  {/* <div>
                     <h3 className="text-lg font-semibold text-gray-900 mb-3">Gate Pass QR Code</h3>
                     <div className="border-2 border-gray-300 rounded-lg p-4 bg-gray-50">
                       <div className="w-full h-32 bg-white border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
@@ -360,7 +360,7 @@ export default function PrintGatePass() {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </div> */}
                 </div>
               </div>
 

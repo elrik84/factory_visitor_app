@@ -1,3 +1,4 @@
+// PhotoCapture.jsx
 import { useState, useRef, useEffect } from "react";
 
 export default function PhotoCapture({ onPhotoCapture, currentPhoto }) {
@@ -12,6 +13,19 @@ export default function PhotoCapture({ onPhotoCapture, currentPhoto }) {
     const videoRef = useRef(null);
     const canvasRef = useRef(null);
     const fileInputRef = useRef(null);
+
+    // Attach stream to video element when both are available
+    useEffect(() => {
+        if (stream && videoRef.current) {
+            videoRef.current.srcObject = stream;
+            videoRef.current.oncanplay = () => {
+                videoRef.current.play().catch(err => {
+                    console.error("Video play error:", err);
+                    setCameraError("Failed to start video playback.");
+                });
+            };
+        }
+    }, [stream]);
 
     // Image validation constants
     const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
@@ -49,6 +63,12 @@ export default function PhotoCapture({ onPhotoCapture, currentPhoto }) {
             setStream(mediaStream);
             if (videoRef.current) {
                 videoRef.current.srcObject = mediaStream;
+                videoRef.current.oncanplay = () => {
+                    videoRef.current.play().catch(err => {
+                        console.error("Video play error:", err);
+                        setCameraError("Failed to start video playback.");
+                    });
+                };
             }
             setCaptureMode("camera");
         } catch (error) {
@@ -269,18 +289,19 @@ export default function PhotoCapture({ onPhotoCapture, currentPhoto }) {
                                         if (!stream && !cameraError) startCamera();
                                     }}
                                     className={`flex-1 py-2 px-3 rounded-md text-sm font-medium transition-colors ${captureMode === "camera"
-                                            ? "bg-blue-100 text-blue-700 border border-blue-300"
-                                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                                        ? "bg-blue-100 text-blue-700 border border-blue-300"
+                                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                                         }`}
                                     disabled={isLoading}
                                 >
                                     📷 Camera
                                 </button>
                                 <button
+                                    type="button"
                                     onClick={() => setCaptureMode("upload")}
                                     className={`flex-1 py-2 px-3 rounded-md text-sm font-medium transition-colors ${captureMode === "upload"
-                                            ? "bg-blue-100 text-blue-700 border border-blue-300"
-                                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                                        ? "bg-blue-100 text-blue-700 border border-blue-300"
+                                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                                         }`}
                                 >
                                     📁 Upload
@@ -315,12 +336,14 @@ export default function PhotoCapture({ onPhotoCapture, currentPhoto }) {
                                                     playsInline
                                                     muted
                                                     className="w-full rounded-lg bg-gray-100"
+                                                    onCanPlay={() => setIsLoading(false)}
                                                 />
                                                 <div className="absolute inset-0 border-2 border-dashed border-white opacity-50 rounded-lg pointer-events-none"></div>
                                             </div>
 
                                             <div className="flex justify-center space-x-3">
                                                 <button
+                                                    type="button"
                                                     onClick={capturePhoto}
                                                     className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition-colors flex items-center"
                                                 >

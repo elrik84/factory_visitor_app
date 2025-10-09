@@ -4,6 +4,10 @@ export async function getPersonnelById(id) {
   return prisma.personnel.findUnique({ where: { id } });
 }
 
+export async function getPersonnelByName(name) {
+  return prisma.personnel.findFirst({ where: { name } });
+}
+
 export async function getAllPersonnel() {
   return prisma.personnel.findMany({
     orderBy: { name: "asc" },

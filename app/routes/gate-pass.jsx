@@ -3,7 +3,7 @@ import { Form, useActionData, useLoaderData, useNavigation } from "@remix-run/re
 import { requireAdmin } from "~/session.server";
 import { createVisitor } from "~/models/visitor.server";
 import { createGatePass } from "~/models/gatepass.server";
-import { getAllPersonnel } from "~/models/personnel.server";
+import { getPersonnelByName, createPersonnel } from "~/models/personnel.server";
 import Navigation from "~/components/Navigation";
 import PhotoCapture from "~/components/PhotoCapture";
 import Toast from "~/components/Toast";
@@ -11,8 +11,7 @@ import { useState, useEffect } from "react";
 
 export const loader = async ({ request }) => {
   const admin = await requireAdmin(request);
-  const personnel = await getAllPersonnel();
-  return json({ admin, personnel });
+  return json({ admin });
 };
 
 export const action = async ({ request }) => {
@@ -64,6 +63,16 @@ export const action = async ({ request }) => {
   console.log("✅ Validation Passed - Creating visitor and gate pass");
 
   try {
+    // Find or create personnel
+    let personnel = await getPersonnelByName(whomToMeet);
+    if (!personnel) {
+      personnel = await createPersonnel({
+        name: whomToMeet,
+        department: "N/A", // Default department
+        designation: "N/A", // Default designation
+      });
+    }
+
     // Create visitor
     console.log("👤 Creating visitor...");
     const visitor = await createVisitor({
@@ -83,7 +92,7 @@ export const action = async ({ request }) => {
       purposeOfVisit,
       timeIn: new Date(`${date}T${timeIn}`),
       visitorId: visitor.id,
-      personnelId: whomToMeet,
+      personnelId: personnel.id,
     });
     console.log("✅ Gate pass created:", gatePass.id);
 
@@ -98,7 +107,7 @@ export const action = async ({ request }) => {
 };
 
 export default function GatePass() {
-  const { admin, personnel } = useLoaderData();
+  const { admin } = useLoaderData();
   const actionData = useActionData();
   const navigation = useNavigation();
   const [capturedPhoto, setCapturedPhoto] = useState(null);
@@ -148,7 +157,7 @@ export default function GatePass() {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className=" grid-cols-1 hidden md:grid-cols-2 gap-6">
                 {/* Date */}
                 <div>
                   <label htmlFor="date" className="block text-sm font-medium text-gray-700 mb-2">
@@ -168,7 +177,7 @@ export default function GatePass() {
                 </div>
 
                 {/* Time In */}
-                <div>
+                <div className="">
                   <label htmlFor="timeIn" className="block text-sm font-medium text-gray-700 mb-2">
                     Time In *
                   </label>
@@ -289,19 +298,14 @@ export default function GatePass() {
                 <label htmlFor="whomToMeet" className="block text-sm font-medium text-gray-700 mb-2">
                   Whom to Meet *
                 </label>
-                <select
+                <input
+                  type="text"
                   id="whomToMeet"
                   name="whomToMeet"
                   required
                   className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                >
-                  <option value="">Select Personnel</option>
-                  {personnel.map((person) => (
-                    <option key={person.id} value={person.id}>
-                      {person.name} - {person.department} ({person.designation})
-                    </option>
-                  ))}
-                </select>
+                  placeholder="Enter the name of the person to meet"
+                />
                 {actionData?.errors?.whomToMeet && (
                   <p className="mt-1 text-sm text-red-600">{actionData.errors.whomToMeet}</p>
                 )}

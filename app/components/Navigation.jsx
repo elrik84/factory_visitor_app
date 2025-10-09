@@ -20,7 +20,7 @@ export default function Navigation({ admin }) {
                 Gate Pass
               </Link>
               <Link
-                to="/visitor-details"
+                to="/visitors"
                 className="text-white hover:bg-blue-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out"
               >
                 Visitor Details
