@@ -4,43 +4,62 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function seed() {
-  const email = "rachel@remix.run";
-
+  // Create admin user
+  const adminEmail = "admin@factory.com";
+  
   // cleanup the existing database
-  await prisma.user.delete({ where: { email } }).catch(() => {
+  await prisma.admin.delete({ where: { email: adminEmail } }).catch(() => {
     // no worries if it doesn't exist yet
   });
 
-  const hashedPassword = await bcrypt.hash("racheliscool", 10);
-
-  const user = await prisma.user.create({
+  const hashedPassword = await bcrypt.hash("admin123", 10);
+  
+  await prisma.admin.create({
     data: {
-      email,
-      password: {
-        create: {
-          hash: hashedPassword,
-        },
-      },
+      email: adminEmail,
+      password: hashedPassword,
     },
   });
 
-  await prisma.note.create({
-    data: {
-      title: "My first note",
-      body: "Hello, world!",
-      userId: user.id,
+  // Create sample personnel
+  const personnel = [
+    {
+      name: "John Smith",
+      department: "Production",
+      designation: "Production Manager",
     },
-  });
-
-  await prisma.note.create({
-    data: {
-      title: "My second note",
-      body: "Hello, world!",
-      userId: user.id,
+    {
+      name: "Sarah Johnson",
+      department: "Quality Control",
+      designation: "QC Supervisor",
     },
-  });
+    {
+      name: "Mike Davis",
+      department: "Engineering",
+      designation: "Senior Engineer",
+    },
+    {
+      name: "Lisa Brown",
+      department: "HR",
+      designation: "HR Manager",
+    },
+    {
+      name: "David Wilson",
+      department: "Maintenance",
+      designation: "Maintenance Head",
+    },
+  ];
 
-  console.log(`Database has been seeded. 🌱`);
+  // Clear existing personnel
+  await prisma.personnel.deleteMany({});
+
+  for (const person of personnel) {
+    await prisma.personnel.create({
+      data: person,
+    });
+  }
+
+  console.log("Database has been seeded. 🌱");
 }
 
 seed()

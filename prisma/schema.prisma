@@ -7,32 +7,56 @@ generator client {
   provider = "prisma-client-js"
 }
 
-model User {
+model Admin {
   id    String @id @default(cuid())
   email String @unique
+  password String
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
-  password Password?
-  notes    Note[]
 }
 
-model Password {
-  hash String
-
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  userId String @unique
-}
-
-model Note {
+model Personnel {
   id    String @id @default(cuid())
-  title String
-  body  String
+  name  String
+  department String
+  designation String
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  userId String
+  gatePasses GatePass[]
+}
+
+model Visitor {
+  id    String @id @default(cuid())
+  fullName String
+  mobileNumber String
+  identificationType String // "Aadhar", "PAN", "DL"
+  identificationNumber String
+  address String
+  photo String? // Base64 encoded photo or file path
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  gatePasses GatePass[]
+}
+
+model GatePass {
+  id    String @id @default(cuid())
+  date  DateTime @default(now())
+  purposeOfVisit String
+  timeIn DateTime @default(now())
+  timeOut DateTime?
+  status String @default("active") // "active", "completed", "cancelled"
+
+  visitor   Visitor @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+  visitorId String
+
+  personnel   Personnel @relation(fields: [personnelId], references: [id])
+  personnelId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
