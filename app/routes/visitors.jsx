@@ -44,7 +44,7 @@ export default function Visitors() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Navigation admin={admin} />
-      
+
       <main className="pt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}
@@ -148,7 +148,7 @@ export default function Visitors() {
             <div className="px-6 py-4 border-b border-gray-200">
               <h2 className="text-lg font-semibold text-gray-900">All Visitors</h2>
             </div>
-            
+
             {gatePasses.length === 0 ? (
               <div className="text-center py-12">
                 <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -204,7 +204,7 @@ export default function Visitors() {
                             {formatDate(gatePass.date)}
                           </div>
                         </td>
-                        
+
                         <td className="px-6 py-4">
                           <div className="flex items-center">
                             <div className="flex-shrink-0 h-10 w-10">
@@ -232,14 +232,14 @@ export default function Visitors() {
                             </div>
                           </div>
                         </td>
-                        
+
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="text-sm text-gray-900">{gatePass.visitor.mobileNumber}</div>
                           <div className="text-sm text-gray-500 max-w-xs truncate">
                             {gatePass.visitor.address}
                           </div>
                         </td>
-                        
+
                         <td className="px-6 py-4">
                           <div className="text-sm text-gray-900">
                             <strong>Meeting:</strong> {gatePass.personnel.name}
@@ -257,17 +257,17 @@ export default function Visitors() {
                             )}
                           </div>
                         </td>
-                        
+
                         <td className="px-6 py-4 whitespace-nowrap">
                           <span className={getStatusBadge(gatePass.status)}>
                             {gatePass.status}
                           </span>
                         </td>
-                        
+
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                           <div className="flex space-x-2">
                             <Link
-                              to={`/gate-pass/print/${gatePass.id}`}
+                              to={`/gate-pass-print/${gatePass.id}`}
                               className="text-blue-600 hover:text-blue-900"
                             >
                               View/Print

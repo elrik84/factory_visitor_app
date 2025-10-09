@@ -158,6 +158,15 @@ export default function PrintGatePass() {
           {/* Action Buttons */}
           <div className="no-print mb-6 flex flex-wrap gap-4 justify-center">
             <button
+              onClick={() => navigate('/')}
+              className="inline-flex items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-700 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150"
+            >
+              <svg className="mr-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              Back
+            </button>
+            <button
               onClick={() => window.print()}
               className="inline-flex items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150"
             >
@@ -231,18 +240,18 @@ export default function PrintGatePass() {
             padding: '0.5in'
           }}>
             {/* Header Section */}
-            <div className="border-b-4 border-blue-600 pb-6 mb-6">
+            <div className="pb-6 mb-6">
               <div className="flex justify-between items-start">
                 <div className="flex-1">
-                  <h1 className="text-4xl font-bold text-blue-600 mb-2">VISITOR GATE PASS</h1>
+                  <h1 className="text-4xl font-bold text-gray-800 mb-2">VISITOR GATE PASS</h1>
                   <p className="text-lg text-gray-700 font-medium">Factory Security Access Document</p>
                   <p className="text-sm text-gray-600 mt-1">Sial Manufacturers - Sandila, Uttar Pradesh</p>
                 </div>
-                <div className="text-right">
-                  <div className="bg-blue-600 text-white px-6 py-3 rounded-lg mb-2">
+                <div className="text-right mt-2">
+                  {/* <div className="bg-blue-600 text-white px-6 py-3 rounded-lg mb-2">
                     <p className="text-sm font-medium">Gate Pass No.</p>
                     <p className="text-xl font-bold">#{gatePass.id.slice(-8).toUpperCase()}</p>
-                  </div>
+                  </div> */}
                   <p className="text-sm text-gray-600">Date: {formatDate(gatePass.date)}</p>
                   <p className="text-sm text-gray-600">Time: {formatTime(gatePass.timeIn)}</p>
                 </div>
@@ -380,9 +389,9 @@ export default function PrintGatePass() {
 
             {/* Security Section */}
             <div className=" border-2 border-gray-300 rounded-lg p-6 mb-6">
-              <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">
+              {/* <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">
                 SECURITY CHECKPOINT
-              </h2>
+              </h2> */}
 
               <div className="grid grid-cols-3 gap-8">
                 <div className="text-center">
