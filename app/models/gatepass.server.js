@@ -34,6 +34,26 @@ export async function updateGatePassTimeOut(id, timeOut) {
   });
 }
 
+export async function deleteGatePass(id) {
+  // First, find the gate pass to get the visitor's ID
+  const gatePass = await prisma.gatePass.findUnique({
+    where: { id: parseInt(id, 10) },
+    select: { visitorId: true },
+  });
+
+  if (!gatePass) {
+    throw new Error("Gate pass not found");
+  }
+
+  // Delete the GatePass entry
+  await prisma.gatePass.delete({ where: { id: parseInt(id, 10) } });
+
+  // Now, delete the associated Visitor entry
+  await prisma.visitor.delete({ where: { id: gatePass.visitorId } });
+
+  return { success: true };
+}
+
 export async function getAllGatePasses(page = 1, limit = 20, search = "", sortBy = "createdAt", sortOrder = "desc") {
   const skip = (page - 1) * limit;
   

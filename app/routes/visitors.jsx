@@ -1,8 +1,21 @@
 import { json } from "@remix-run/node";
-import { useLoaderData, Link, useSearchParams } from "@remix-run/react";
+import { useLoaderData, Link, useSearchParams, Form } from "@remix-run/react";
 import { requireAdmin } from "~/session.server";
-import { getAllGatePasses } from "~/models/gatepass.server";
+import { getAllGatePasses, deleteGatePass } from "~/models/gatepass.server";
 import Navigation from "~/components/Navigation";
+
+export const action = async ({ request }) => {
+  const formData = await request.formData();
+  const gatePassId = formData.get("gatePassId");
+
+  if (typeof gatePassId !== "string") {
+    return json({ errors: { gatePassId: "Gate Pass ID is required" } }, { status: 400 });
+  }
+
+  await deleteGatePass(gatePassId);
+
+  return json({ success: true });
+};
 
 export const loader = async ({ request }) => {
   const admin = await requireAdmin(request);
@@ -58,7 +71,7 @@ export default function Visitors() {
             <div className="text-center space-y-6">
               <div className="space-y-2">
                 <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-                  Visitor Management Dashboard
+                  Visitor Pass Management Dashboard
                 </h1>
               </div>
             </div>
@@ -84,43 +97,6 @@ export default function Visitors() {
                 </div>
               </div>
             </div>
-
-            <div className="bg-card rounded-xl border border-border shadow-sm p-6 hover:shadow-md transition-shadow">
-              <div className="flex items-center">
-                <div className="flex-shrink-0">
-                  <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                    <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                </div>
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-muted-foreground">Active Visits</p>
-                  <p className="text-3xl font-bold text-foreground">
-                    {gatePasses.filter(gp => gp.status === 'ACTIVE').length}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-card rounded-xl border border-border shadow-sm p-6 hover:shadow-md transition-shadow">
-              <div className="flex items-center">
-                <div className="flex-shrink-0">
-                  <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center">
-                    <svg className="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                </div>
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-muted-foreground">Completed</p>
-                  <p className="text-3xl font-bold text-foreground">
-                    {gatePasses.filter(gp => gp.status === 'COMPLETED').length}
-                  </p>
-                </div>
-              </div>
-            </div>
-
             <div className="bg-card rounded-xl border border-border shadow-sm p-6 hover:shadow-md transition-shadow">
               <div className="flex items-center">
                 <div className="flex-shrink-0">
@@ -231,7 +207,7 @@ export default function Visitors() {
           <div className="bg-card border border-border rounded-xl shadow-sm overflow-hidden">
             <div className="px-6 py-4 border-b border-border bg-muted/30">
               <h2 className="text-xl font-semibold text-foreground">All Visitors</h2>
-              <p className="text-sm text-muted-foreground mt-1">Complete list of visitor gate passes and their current status</p>
+              <p className="text-sm text-muted-foreground mt-1">Complete list of visitor gate passes</p>
             </div>
 
             {gatePasses.length === 0 ? (
@@ -258,6 +234,9 @@ export default function Visitors() {
                 <table className="min-w-full divide-y divide-border">
                   <thead className="bg-muted/20">
                     <tr>
+                      <th className="px-6 py-4 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                        Pass Id
+                      </th>
                       <th className="px-6 py-4 text-left">
                         <button
                           onClick={() => {
@@ -327,9 +306,9 @@ export default function Visitors() {
                           <div className="text-sm font-semibold text-foreground">
                             #{String(gatePass.id).padStart(4, '0')}
                           </div>
-                          <div className="text-sm text-muted-foreground">
+                          {/* <div className="text-sm text-muted-foreground">
                             {formatDate(gatePass.date)}
-                          </div>
+                          </div> */}
                         </td>
 
                         <td className="px-6 py-4">
@@ -354,7 +333,7 @@ export default function Visitors() {
                                 {gatePass.visitor.fullName}
                               </div>
                               <div className="text-sm text-muted-foreground">
-                                {gatePass.visitor.identificationType}: {gatePass.visitor.identificationNumber}
+                                {gatePass.visitor.identificationType}: {gatePass.visitor.identificationNumber || "N/A"}
                               </div>
                             </div>
                           </div>
@@ -375,7 +354,7 @@ export default function Visitors() {
                             <span className="font-medium">Purpose:</span> {gatePass.purposeOfVisit}
                           </div>
                           <div className="text-sm text-muted-foreground">
-                            <span className="font-medium">Time In:</span> {formatTime(gatePass.timeIn)}
+                            <span className="font-medium">Time In:</span> {formatTime(gatePass.timeIn)} - {formatDate(gatePass.date)}
                             {gatePass.timeOut && (
                               <span> | <span className="font-medium">Time Out:</span> {formatTime(gatePass.timeOut)}</span>
                             )}
@@ -383,16 +362,40 @@ export default function Visitors() {
                         </td>
 
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                          <Link
-                            to={`/gate-pass-print/${gatePass.id}`}
-                            className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 rounded-lg transition-colors"
-                          >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                            </svg>
-                            View/Print
-                          </Link>
+                          <div className="flex items-center gap-2 justify-between">
+                            <Link
+                              to={`/gate-pass-print/${gatePass.id}`}
+                              className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 rounded-lg transition-colors"
+                            >
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                              </svg>
+                              View/Print
+                            </Link>
+                            <Form
+                              method="post"
+                              onSubmit={(event) => {
+                                const response = confirm(
+                                  "Are you sure you want to delete this entry?"
+                                );
+                                if (!response) {
+                                  event.preventDefault();
+                                }
+                              }}
+                            >
+                              <input type="hidden" name="gatePassId" value={gatePass.id} />
+                              <button
+                                type="submit"
+                                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-white bg-[#e7000b] hover:bg-[#e7000b]/20 rounded-lg transition-colors"
+                              >
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+
+                              </button>
+                            </Form>
+                          </div>
                         </td>
                       </tr>
                     ))}
