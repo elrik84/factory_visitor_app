@@ -57,7 +57,7 @@ export const action = async ({ request }) => {
   });
 };
 
-export const meta = () => [{ title: "Admin Login" }];
+export const meta = () => [{ title: "Admin Login - Factory Visitor System" }];
 
 export default function LoginPage() {
   const [searchParams] = useSearchParams();
@@ -75,23 +75,35 @@ export default function LoginPage() {
   }, [actionData]);
 
   return (
-    <div className="flex min-h-full flex-col justify-center">
-      <div className="mx-auto w-full max-w-md px-8">
-        <div className="bg-white shadow-2xl rounded-lg px-8 py-12">
+    <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="w-full max-w-md px-4">
+        {/* Login Card */}
+        <div className="bg-card border border-border rounded-xl shadow-sm p-8">
+          {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">Factory Visitor System</h1>
-            <p className="mt-2 text-sm text-gray-600">Admin Login</p>
+            <div className="mb-4">
+              <div className="w-16 h-16 mx-auto bg-primary/10 rounded-xl flex items-center justify-center">
+                <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+            </div>
+            <h1 className="text-2xl font-bold text-foreground">Admin Login</h1>
+            <p className="text-sm text-muted-foreground mt-2">
+              Access the Factory Visitor Management System
+            </p>
           </div>
 
+          {/* Login Form */}
           <Form method="post" className="space-y-6">
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Email address
-              </label>
-              <div className="mt-1">
+            <div className="space-y-4">
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
+                  Email address
+                </label>
                 <input
                   ref={emailRef}
                   id="email"
@@ -102,24 +114,23 @@ export default function LoginPage() {
                   autoComplete="email"
                   aria-invalid={actionData?.errors?.email ? true : undefined}
                   aria-describedby="email-error"
-                  className="w-full rounded border border-gray-300 px-3 py-2 text-lg leading-6 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-3 border border-border rounded-lg bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
+                  placeholder="Enter your email"
                 />
                 {actionData?.errors?.email && (
-                  <div className="pt-1 text-red-700" id="email-error">
+                  <div className="pt-2 text-sm text-destructive" id="email-error">
                     {actionData.errors.email}
                   </div>
                 )}
               </div>
-            </div>
 
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Password
-              </label>
-              <div className="mt-1">
+              <div>
+                <label
+                  htmlFor="password"
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
+                  Password
+                </label>
                 <input
                   id="password"
                   ref={passwordRef}
@@ -128,37 +139,63 @@ export default function LoginPage() {
                   autoComplete="current-password"
                   aria-invalid={actionData?.errors?.password ? true : undefined}
                   aria-describedby="password-error"
-                  className="w-full rounded border border-gray-300 px-3 py-2 text-lg leading-6 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-3 border border-border rounded-lg bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
+                  placeholder="Enter your password"
                 />
                 {actionData?.errors?.password && (
-                  <div className="pt-1 text-red-700" id="password-error">
+                  <div className="pt-2 text-sm text-destructive" id="password-error">
                     {actionData.errors.password}
                   </div>
                 )}
               </div>
             </div>
 
+            <div className="flex items-center">
+              <input
+                id="remember"
+                name="remember"
+                type="checkbox"
+                className="h-4 w-4 rounded border-border text-primary focus:ring-primary focus:ring-offset-0"
+              />
+              <label htmlFor="remember" className="ml-2 block text-sm text-muted-foreground">
+                Remember me for 30 days
+              </label>
+            </div>
+
             <input type="hidden" name="redirectTo" value={redirectTo} />
+
             <button
               type="submit"
-              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150 ease-in-out"
+              className="w-full text-white/90 leading-[1] flex items-center justify-center gap-3 bg-black/90 hover:text-white backdrop-blur-sm hover:bg-black/50 px-[20px] py-[12px] rounded-xl text-[14px] font-medium transition-all duration-300 ease-in-out border border-white/10 hover:border-white/30 shadow-md hover:shadow-xl hover:scale-105"
             >
-              Log in
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+              </svg>
+              Sign in to Dashboard
             </button>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center">
-                <input
-                  id="remember"
-                  name="remember"
-                  type="checkbox"
-                  className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                />
-                <label htmlFor="remember" className="ml-2 block text-sm text-gray-900">
-                  Remember me
-                </label>
-              </div>
-            </div>
           </Form>
+
+          {/* Footer */}
+          <div className="mt-8 pt-6 border-t border-border">
+            <div className="text-center">
+              <Link
+                to="/"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-2"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Home
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Additional Info */}
+        <div className="mt-6 text-center">
+          <p className="text-xs text-muted-foreground">
+            Secure access to Factory Visitor Management System
+          </p>
         </div>
       </div>
     </div>

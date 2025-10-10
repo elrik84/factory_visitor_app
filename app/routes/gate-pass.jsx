@@ -115,14 +115,12 @@ export default function GatePass() {
 
   const isSubmitting = navigation.state === "submitting";
 
-
-
   const handlePhotoCapture = (photoData) => {
     setCapturedPhoto(photoData);
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       <Navigation admin={admin} />
 
       {/* Success Toast */}
@@ -136,31 +134,41 @@ export default function GatePass() {
       )}
 
       <main className="pt-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="bg-white shadow-lg rounded-lg overflow-hidden">
-            <div className="bg-blue-600 px-6 py-4">
-              <h1 className="text-2xl font-bold text-white">Create New Gate Pass</h1>
-              <p className="text-blue-100">Fill in all visitor details to generate a gate pass</p>
+        {/* Hero Section */}
+        <div className="bg-gradient-to-b from-background to-muted/20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+            <div className="text-center space-y-4">
+              <div className="space-y-2"> 
+                <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
+                  Create New Gate Pass
+                </h1>
+              </div>
+              <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+                Fill in all visitor details to generate a secure gate pass for factory entry
+              </p>
             </div>
+          </div>
+        </div>
 
-            <Form method="post" className="p-6 space-y-6">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="bg-card shadow-xl rounded-xl border border-border overflow-hidden">
+            <Form method="post" className="p-8 space-y-8">
               {actionData?.errors?.general && (
-                <div className="bg-red-50 border border-red-200 rounded-md p-4">
+                <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
                   <div className="flex">
-                    <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                    <svg className="h-5 w-5 text-destructive" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
                     </svg>
                     <div className="ml-3">
-                      <p className="text-sm text-red-800">{actionData.errors.general}</p>
+                      <p className="text-sm text-destructive">{actionData.errors.general}</p>
                     </div>
                   </div>
                 </div>
               )}
 
-              <div className=" grid-cols-1 hidden md:grid-cols-2 gap-6">
-                {/* Date */}
-                <div>
-                  <label htmlFor="date" className="block text-sm font-medium text-gray-700 mb-2">
+              <div className="hidden grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label htmlFor="date" className="text-sm font-medium text-foreground">
                     Date *
                   </label>
                   <input
@@ -169,16 +177,15 @@ export default function GatePass() {
                     name="date"
                     required
                     defaultValue={new Date().toISOString().split('T')[0]}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   />
                   {actionData?.errors?.date && (
-                    <p className="mt-1 text-sm text-red-600">{actionData.errors.date}</p>
+                    <p className="text-sm text-destructive">{actionData.errors.date}</p>
                   )}
                 </div>
 
-                {/* Time In */}
-                <div className="">
-                  <label htmlFor="timeIn" className="block text-sm font-medium text-gray-700 mb-2">
+                <div className="space-y-2">
+                  <label htmlFor="timeIn" className="text-sm font-medium text-foreground">
                     Time In *
                   </label>
                   <input
@@ -187,17 +194,17 @@ export default function GatePass() {
                     name="timeIn"
                     required
                     defaultValue={new Date().toTimeString().slice(0, 5)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   />
                   {actionData?.errors?.timeIn && (
-                    <p className="mt-1 text-sm text-red-600">{actionData.errors.timeIn}</p>
+                    <p className="text-sm text-destructive">{actionData.errors.timeIn}</p>
                   )}
                 </div>
               </div>
 
               {/* Full Name */}
-              <div>
-                <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-2">
+              <div className="space-y-2">
+                <label htmlFor="fullName" className="text-sm font-medium text-foreground">
                   Full Name *
                 </label>
                 <input
@@ -205,17 +212,17 @@ export default function GatePass() {
                   id="fullName"
                   name="fullName"
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   placeholder="Enter visitor's full name"
                 />
                 {actionData?.errors?.fullName && (
-                  <p className="mt-1 text-sm text-red-600">{actionData.errors.fullName}</p>
+                  <p className="text-sm text-destructive">{actionData.errors.fullName}</p>
                 )}
               </div>
 
               {/* Mobile Number */}
-              <div>
-                <label htmlFor="mobileNumber" className="block text-sm font-medium text-gray-700 mb-2">
+              <div className="space-y-2">
+                <label htmlFor="mobileNumber" className="text-sm font-medium text-foreground">
                   Mobile Number *
                 </label>
                 <input
@@ -224,25 +231,25 @@ export default function GatePass() {
                   name="mobileNumber"
                   required
                   pattern="[0-9]{10}"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   placeholder="10-digit mobile number"
                 />
                 {actionData?.errors?.mobileNumber && (
-                  <p className="mt-1 text-sm text-red-600">{actionData.errors.mobileNumber}</p>
+                  <p className="text-sm text-destructive">{actionData.errors.mobileNumber}</p>
                 )}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* ID Type */}
-                <div>
-                  <label htmlFor="identificationType" className="block text-sm font-medium text-gray-700 mb-2">
+                <div className="space-y-2">
+                  <label htmlFor="identificationType" className="text-sm font-medium text-foreground">
                     ID Type *
                   </label>
                   <select
                     id="identificationType"
                     name="identificationType"
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <option value="">Select ID Type</option>
                     <option value="Aadhar Card">Aadhar Card</option>
@@ -252,13 +259,13 @@ export default function GatePass() {
                     <option value="Voter ID">Voter ID</option>
                   </select>
                   {actionData?.errors?.identificationType && (
-                    <p className="mt-1 text-sm text-red-600">{actionData.errors.identificationType}</p>
+                    <p className="text-sm text-destructive">{actionData.errors.identificationType}</p>
                   )}
                 </div>
 
                 {/* ID Number */}
-                <div>
-                  <label htmlFor="identificationNumber" className="block text-sm font-medium text-gray-700 mb-2">
+                <div className="space-y-2">
+                  <label htmlFor="identificationNumber" className="text-sm font-medium text-foreground">
                     ID Number *
                   </label>
                   <input
@@ -266,18 +273,18 @@ export default function GatePass() {
                     id="identificationNumber"
                     name="identificationNumber"
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     placeholder="Enter ID number"
                   />
                   {actionData?.errors?.identificationNumber && (
-                    <p className="mt-1 text-sm text-red-600">{actionData.errors.identificationNumber}</p>
+                    <p className="text-sm text-destructive">{actionData.errors.identificationNumber}</p>
                   )}
                 </div>
               </div>
 
               {/* Address */}
-              <div>
-                <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-2">
+              <div className="space-y-2">
+                <label htmlFor="address" className="text-sm font-medium text-foreground">
                   Address *
                 </label>
                 <textarea
@@ -285,17 +292,17 @@ export default function GatePass() {
                   name="address"
                   required
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   placeholder="Enter complete address"
                 />
                 {actionData?.errors?.address && (
-                  <p className="mt-1 text-sm text-red-600">{actionData.errors.address}</p>
+                  <p className="text-sm text-destructive">{actionData.errors.address}</p>
                 )}
               </div>
 
               {/* Whom to Meet */}
-              <div>
-                <label htmlFor="whomToMeet" className="block text-sm font-medium text-gray-700 mb-2">
+              <div className="space-y-2">
+                <label htmlFor="whomToMeet" className="text-sm font-medium text-foreground">
                   Whom to Meet *
                 </label>
                 <input
@@ -303,17 +310,17 @@ export default function GatePass() {
                   id="whomToMeet"
                   name="whomToMeet"
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   placeholder="Enter the name of the person to meet"
                 />
                 {actionData?.errors?.whomToMeet && (
-                  <p className="mt-1 text-sm text-red-600">{actionData.errors.whomToMeet}</p>
+                  <p className="text-sm text-destructive">{actionData.errors.whomToMeet}</p>
                 )}
               </div>
 
               {/* Purpose of Visit */}
-              <div>
-                <label htmlFor="purposeOfVisit" className="block text-sm font-medium text-gray-700 mb-2">
+              <div className="space-y-2">
+                <label htmlFor="purposeOfVisit" className="text-sm font-medium text-foreground">
                   Purpose of Visit *
                 </label>
                 <textarea
@@ -321,23 +328,25 @@ export default function GatePass() {
                   name="purposeOfVisit"
                   required
                   rows={2}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="flex min-h-[60px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   placeholder="Describe the purpose of visit"
                 />
                 {actionData?.errors?.purposeOfVisit && (
-                  <p className="mt-1 text-sm text-red-600">{actionData.errors.purposeOfVisit}</p>
+                  <p className="text-sm text-destructive">{actionData.errors.purposeOfVisit}</p>
                 )}
               </div>
 
               {/* Photo Capture Section */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-foreground">
                   Visitor Photo (Optional)
                 </label>
-                <PhotoCapture
-                  onPhotoCapture={handlePhotoCapture}
-                  currentPhoto={capturedPhoto}
-                />
+                <div className="rounded-lg border border-input bg-muted/20 p-4">
+                  <PhotoCapture
+                    onPhotoCapture={handlePhotoCapture}
+                    currentPhoto={capturedPhoto}
+                  />
+                </div>
                 <input
                   type="hidden"
                   name="photoData"
@@ -346,29 +355,44 @@ export default function GatePass() {
               </div>
 
               {/* Submit Button */}
-              <div className="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+              <div className="flex justify-end space-x-4 pt-8 border-t border-border">
                 <button
                   type="button"
                   onClick={() => window.history.back()}
-                  className="px-6 py-3 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition duration-150"
+                  className="inline-flex items-center justify-center rounded-md border border-input bg-background px-6 py-3 text-sm font-medium text-foreground shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 flex items-center"
+                  className="text-white/90 leading-[1] inline-flex items-center justify-center gap-3 bg-black/90 hover:text-white backdrop-blur-sm hover:bg-black/50 px-[26px] py-[14px] rounded-xl text-[16px] font-medium transition-all duration-300 ease-in-out border border-white/10 hover:border-white/30 shadow-md hover:shadow-xl hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                   {isSubmitting ? (
                     <>
-                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
                       Creating Gate Pass...
                     </>
                   ) : (
-                    "Create Gate Pass"
+                    <>
+                      Create Gate Pass
+                      <svg
+                        className="w-[20px] h-[20px] leading-[1]"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 7l5 5m0 0l-5 5m5-5H6"
+                        />
+                      </svg>
+                    </>
                   )}
                 </button>
               </div>

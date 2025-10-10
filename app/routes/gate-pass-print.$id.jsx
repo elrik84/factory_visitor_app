@@ -159,7 +159,7 @@ export default function PrintGatePass() {
           <div className="no-print mb-6 flex flex-wrap gap-4 justify-center">
             <button
               onClick={() => navigate('/')}
-              className="inline-flex items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-700 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150"
+              className="text-white/90 leading-[1] inline-flex items-center justify-center gap-[2px ] bg-black/90 hover:text-white backdrop-blur-sm hover:bg-black/50 pl-[12px] pr-[20px] py-[14px] rounded-xl text-[16px] font-medium transition-all duration-300 ease-in-out border border-white/10 hover:border-white/30 shadow-md hover:shadow-xl hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
             >
               <svg className="mr-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />

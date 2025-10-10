@@ -5,8 +5,8 @@ import Logo from "../assets/icons/logo.webp";
 
 export default function Navigation({ admin }) {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg backdrop-filter bg-white/10 border-b border-white/20 shadow-lg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-gray-800">
+    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg backdrop-filter bg-gray-800 border-b border-white/20 shadow-lg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link to="/" className="flex-shrink-0">
