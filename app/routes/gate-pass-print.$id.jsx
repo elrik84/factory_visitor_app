@@ -234,23 +234,28 @@ export default function PrintGatePass() {
           </div>
 
           {/* Professional Visitor Gate Pass Document */}
-          <div id="gate-pass-document" className="gate-pass-card bg-white shadow-lg mx-auto border-2 border-gray-300" style={{
+          <div id="gate-pass-document" className="gate-pass-card bg-white mx-auto" style={{
             width: '8.5in',
             minHeight: '11in',
-            padding: '0.25in'
+            padding: '0.25in',
+            border: 0
           }}>
             {/* Header Section */}
-            <div className="pb-6">
+            <div className="pb-4">
               <div className="flex justify-between items-start">
                 <div className="flex-1">
                   <h1 className="text-[22px] font-bold text-gray-800 mb-2">VISITOR GATE PASS</h1>
-                  <p className="text-sm text-gray-600 mt-1">Sial Manufacturers - Sandila, Uttar Pradesh</p>
-                </div>
-                <div className="text-right mt-2">
+                  {/* <p className="text-sm text-gray-600 mt-1">Sial Manufacturers - Sandila, Uttar Pradesh</p> */}
                   <div className=" text-gray-900 flex items-center gap-2 mb-2">
                     <p className="text-sm font-medium">Gate Pass No.</p>
-                    <p className="text-xl font-bold">#{String(gatePass.id).padStart(4, '0')}</p>
+                    <p className="text-sm font-bold">#{String(gatePass.id).padStart(4, '0')}</p>
                   </div>
+                </div>
+                <div className="text-right mt-2">
+                  {/* <div className=" text-gray-900 flex items-center gap-2 mb-2">
+                    <p className="text-sm font-medium">Gate Pass No.</p>
+                    <p className="text-xl font-bold">#{String(gatePass.id).padStart(4, '0')}</p>
+                  </div> */}
                   <p className="text-sm text-gray-600">Date: {formatDate(gatePass.date)}</p>
                   <p className="text-sm text-gray-600">Time: {formatTime(gatePass.timeIn)}</p>
                 </div>
@@ -291,20 +296,20 @@ export default function PrintGatePass() {
                     <div>
                       <label className="block text-sm font-semibold text-gray-600 mb-1">ID Number</label>
                       <p className="text-lg font-bold text-gray-900 border-b  min-h-8 border-gray-300 pb-1">
-                        {gatePass.visitor.identificationNumber}
+                        {gatePass.visitor.identificationNumber || 'N/A'}
                       </p>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4 mb-4">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-600 mb-1">ID Type</label>
+                      <label className="block text-sm font-semibold text-gray-600 mb-1">Whom to meet</label>
                       <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1 text-wrap">
                         {gatePass.personnel ? gatePass.personnel.name : 'N/A'}
                       </p>
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-gray-600 mb-1">ID Number</label>
+                      <label className="block text-sm font-semibold text-gray-600 mb-1">Address</label>
                       <p className="text-lg text-gray-900 border-b border-gray-300 pb-1">
                         {gatePass.visitor.address}
                       </p>
@@ -389,7 +394,7 @@ export default function PrintGatePass() {
                 SECURITY CHECKPOINT
               </h2> */}
 
-              <div className="grid grid-cols-2 gap-8">
+              <div className="grid grid-cols-3 gap-8">
                 <div className="text-center">
                   <label className="block text-sm font-semibold text-gray-600 ">TIME OUT</label>
                   <div className="border-b-2 border-gray-400 pb-2 min-h-[2rem] flex items-end justify-center">
@@ -402,18 +407,18 @@ export default function PrintGatePass() {
                 </div>
 
                 <div className="text-center">
-                  <label className="block text-sm font-semibold text-gray-600">SECURITY OFFICER SIGNATURE</label>
+                  <label className="block text-sm font-semibold text-gray-600">SIGN. (SECURITY OFFICER)</label>
                   <div className="border-b-2 border-gray-400 pb-2 min-h-[2rem] flex items-end justify-center">
                     <p className="text-gray-500 italic"></p>
                   </div>
                 </div>
 
-                {/* <div className="text-center">
-                  <label className="block text-sm font-semibold text-gray-600 mb-2">EXIT DATE</label>
+                <div className="text-center">
+                  <label className="block text-sm font-semibold text-gray-600">SIGN. (OFFICIAL)</label>
                   <div className="border-b-2 border-gray-400 pb-2 min-h-[2rem] flex items-end justify-center">
                     <p className="text-gray-500 italic"></p>
                   </div>
-                </div> */}
+                </div>
               </div>
             </div>
 

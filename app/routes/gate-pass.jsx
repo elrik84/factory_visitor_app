@@ -7,7 +7,7 @@ import { getPersonnelByName, createPersonnel } from "~/models/personnel.server";
 import Navigation from "~/components/Navigation";
 import PhotoCapture from "~/components/PhotoCapture";
 import Toast from "~/components/Toast";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 export const loader = async ({ request }) => {
   const admin = await requireAdmin(request);
