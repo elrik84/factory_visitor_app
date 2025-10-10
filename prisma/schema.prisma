@@ -44,7 +44,7 @@ model Visitor {
 }
 
 model GatePass {
-  id    String @id @default(cuid())
+  id    Int @id @default(autoincrement())
   date  DateTime @default(now())
   purposeOfVisit String
   timeIn DateTime @default(now())

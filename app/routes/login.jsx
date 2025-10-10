@@ -90,7 +90,7 @@ export default function LoginPage() {
             </div>
             <h1 className="text-2xl font-bold text-foreground">Admin Login</h1>
             <p className="text-sm text-muted-foreground mt-2">
-              Access the Factory Visitor Management System
+              Access the Visitor Pass Management system
             </p>
           </div>
 
@@ -194,7 +194,7 @@ export default function LoginPage() {
         {/* Additional Info */}
         <div className="mt-6 text-center">
           <p className="text-xs text-muted-foreground">
-            Secure access to Factory Visitor Management System
+            Secure access to Visitor Pass Management system
           </p>
         </div>
       </div>

@@ -32,19 +32,11 @@ export const action = async ({ request }) => {
   const timeIn = formData.get("timeIn");
   const photoData = formData.get("photoData");
 
-  console.log("🔍 Parsed Form Values:", {
-    date, fullName, mobileNumber, identificationType,
-    identificationNumber, address, whomToMeet, purposeOfVisit, timeIn,
-    hasPhoto: !!photoData
-  });
-
   const errors = {};
 
   if (!date) errors.date = "Date is required";
   if (!fullName) errors.fullName = "Full name is required";
   if (!mobileNumber) errors.mobileNumber = "Mobile number is required";
-  if (!identificationType) errors.identificationType = "ID type is required";
-  if (!identificationNumber) errors.identificationNumber = "ID number is required";
   if (!address) errors.address = "Address is required";
   if (!whomToMeet) errors.whomToMeet = "Person to meet is required";
   if (!purposeOfVisit) errors.purposeOfVisit = "Purpose of visit is required";
@@ -140,11 +132,11 @@ export default function GatePass() {
             <div className="text-center space-y-4">
               <div className="space-y-2"> 
                 <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-                  Create New Gate Pass
+                  Create Gate Pass
                 </h1>
               </div>
               <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-                Fill in all visitor details to generate a secure gate pass for factory entry
+                Fill in visitor details for factory entry
               </p>
             </div>
           </div>
@@ -257,6 +249,7 @@ export default function GatePass() {
                     <option value="Driving License">Driving License</option>
                     <option value="Passport">Passport</option>
                     <option value="Voter ID">Voter ID</option>
+                    <option value="None">None</option>
                   </select>
                   {actionData?.errors?.identificationType && (
                     <p className="text-sm text-destructive">{actionData.errors.identificationType}</p>
@@ -266,13 +259,13 @@ export default function GatePass() {
                 {/* ID Number */}
                 <div className="space-y-2">
                   <label htmlFor="identificationNumber" className="text-sm font-medium text-foreground">
-                    ID Number *
+                    ID Number
                   </label>
                   <input
                     type="text"
                     id="identificationNumber"
                     name="identificationNumber"
-                    required
+                    // required
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     placeholder="Enter ID number"
                   />
@@ -339,7 +332,7 @@ export default function GatePass() {
               {/* Photo Capture Section */}
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">
-                  Visitor Photo (Optional)
+                  Visitor Photo
                 </label>
                 <div className="rounded-lg border border-input bg-muted/20 p-4">
                   <PhotoCapture

@@ -4,10 +4,10 @@ import { prisma } from "~/db.server";
 import { useEffect, useState } from "react";
 
 export const loader = async ({ params }) => {
-  const gatePassId = params.id;
+  const gatePassId = parseInt(params.id, 10);
 
-  if (!gatePassId) {
-    throw new Response("Gate Pass ID is required", { status: 400 });
+  if (isNaN(gatePassId)) {
+    throw new Response("Invalid Gate Pass ID", { status: 400 });
   }
 
   const gatePass = await prisma.gatePass.findUnique({
@@ -87,7 +87,7 @@ export default function PrintGatePass() {
 
       const opt = {
         margin: [0.5, 0.5, 0.5, 0.5],
-        filename: `gate-pass-${gatePass.id.slice(-6)}.pdf`,
+        filename: `gate-pass-${String(gatePass.id).padStart(4, '0')}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: {
           scale: 2,
@@ -157,15 +157,15 @@ export default function PrintGatePass() {
         <div className="print-container max-w-4xl mx-auto px-4">
           {/* Action Buttons */}
           <div className="no-print mb-6 flex flex-wrap gap-4 justify-center">
-            <button
-              onClick={() => navigate('/')}
+            <a
+              href="/"
               className="text-white/90 leading-[1] inline-flex items-center justify-center gap-[2px ] bg-black/90 hover:text-white backdrop-blur-sm hover:bg-black/50 pl-[12px] pr-[20px] py-[14px] rounded-xl text-[16px] font-medium transition-all duration-300 ease-in-out border border-white/10 hover:border-white/30 shadow-md hover:shadow-xl hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
             >
               <svg className="mr-1 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
               Back
-            </button>
+            </a>
             <button
               onClick={() => window.print()}
               className="inline-flex items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150"
@@ -237,21 +237,20 @@ export default function PrintGatePass() {
           <div id="gate-pass-document" className="gate-pass-card bg-white shadow-lg mx-auto border-2 border-gray-300" style={{
             width: '8.5in',
             minHeight: '11in',
-            padding: '0.5in'
+            padding: '0.25in'
           }}>
             {/* Header Section */}
-            <div className="pb-6 mb-6">
+            <div className="pb-6">
               <div className="flex justify-between items-start">
                 <div className="flex-1">
-                  <h1 className="text-4xl font-bold text-gray-800 mb-2">VISITOR GATE PASS</h1>
-                  <p className="text-lg text-gray-700 font-medium">Factory Security Access Document</p>
+                  <h1 className="text-[22px] font-bold text-gray-800 mb-2">VISITOR GATE PASS</h1>
                   <p className="text-sm text-gray-600 mt-1">Sial Manufacturers - Sandila, Uttar Pradesh</p>
                 </div>
                 <div className="text-right mt-2">
-                  {/* <div className="bg-blue-600 text-white px-6 py-3 rounded-lg mb-2">
+                  <div className=" text-gray-900 flex items-center gap-2 mb-2">
                     <p className="text-sm font-medium">Gate Pass No.</p>
-                    <p className="text-xl font-bold">#{gatePass.id.slice(-8).toUpperCase()}</p>
-                  </div> */}
+                    <p className="text-xl font-bold">#{String(gatePass.id).padStart(4, '0')}</p>
+                  </div>
                   <p className="text-sm text-gray-600">Date: {formatDate(gatePass.date)}</p>
                   <p className="text-sm text-gray-600">Time: {formatTime(gatePass.timeIn)}</p>
                 </div>
@@ -259,24 +258,24 @@ export default function PrintGatePass() {
             </div>
 
             {/* Main Content Grid */}
-            <div className="grid grid-cols-3 gap-8 mb-8">
+            <div className="flex gap-6">
               {/* Visitor Information Section */}
-              <div className="col-span-2">
-                <div className="p-6 rounded-lg border border-gray-300 mb-6">
-                  <h2 className="text-xl font-bold text-gray-800 mb-4 border-b-1 border-gray-300">
+              <div className="flex-1">
+                <div className="p-4 rounded-lg border border-gray-300 mb-6">
+                  <h2 className="text-[16px] font-bold text-gray-800 mb-4 border-b-1 border-gray-300">
                     VISITOR INFORMATION
                   </h2>
 
                   <div className="grid grid-cols-2 gap-4 mb-4">
                     <div>
                       <label className="block text-sm font-semibold text-gray-600 mb-1">Full Name</label>
-                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1">
+                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1 text-wrap">
                         {gatePass.visitor.fullName}
                       </p>
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-gray-600 mb-1">Mobile Number</label>
-                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1">
+                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1 text-wrap">
                         {gatePass.visitor.mobileNumber}
                       </p>
                     </div>
@@ -285,45 +284,56 @@ export default function PrintGatePass() {
                   <div className="grid grid-cols-2 gap-4 mb-4">
                     <div>
                       <label className="block text-sm font-semibold text-gray-600 mb-1">ID Type</label>
-                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1">
+                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1 text-wrap">
                         {gatePass.visitor.identificationType}
                       </p>
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-gray-600 mb-1">ID Number</label>
-                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1">
+                      <p className="text-lg font-bold text-gray-900 border-b  min-h-8 border-gray-300 pb-1">
                         {gatePass.visitor.identificationNumber}
                       </p>
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-600 mb-1">Address</label>
-                    <p className="text-lg text-gray-900 pb-1">
-                      {gatePass.visitor.address}
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-600 mb-1">ID Type</label>
+                      <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1 text-wrap">
+                        {gatePass.personnel ? gatePass.personnel.name : 'N/A'}
+                      </p>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-600 mb-1">ID Number</label>
+                      <p className="text-lg text-gray-900 border-b border-gray-300 pb-1">
+                        {gatePass.visitor.address}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-4">
+                    <label className="block text-sm font-semibold text-gray-600 mb-1">Purpose of Visit</label>
+                    <p className="text-lg text-gray-900 borde border-gray-300 pb-1">
+                      {gatePass.purposeOfVisit}
                     </p>
                   </div>
                 </div>
 
+                {/* don't uncomment commented section */}
                 {/* Visit Details Section */}
-                <div className=" p-6 rounded-lg border border-gray-300">
+                {/* <div className=" p-6 rounded-lg border border-gray-300">
                   <h2 className="text-xl font-bold text-gray-800 mb-4 border-b-1 border-gray-300">
                     VISIT DETAILS
                   </h2>
 
-                  {/* <div className="grid grid-cols-2 gap-4 mb-4"> */}
+                  <div className="grid grid-cols-2 gap-4 mb-4">
                   <div>
                     <label className="block text-sm font-semibold text-gray-600 mb-1">Person to Meet</label>
-                    <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1">
+                    <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1 text-wrap">
                       {gatePass.personnel ? gatePass.personnel.name : 'N/A'}
                     </p>
-                    {/* {gatePass.personnel && (
-                        <p className="text-sm text-gray-600 mt-1">
-                          {gatePass.personnel.designation}, {gatePass.personnel.department}
-                        </p>
-                      )} */}
                   </div>
-                  {/* <div>
+                  <div>
                       <label className="block text-sm font-semibold text-gray-600 mb-1">Status</label>
                       <span className={`inline-flex px-4 py-2 rounded-full text-sm font-bold ${gatePass.status === 'ACTIVE'
                         ? 'bg-green-100 text-green-800 border border-green-300'
@@ -331,8 +341,8 @@ export default function PrintGatePass() {
                         }`}>
                         {gatePass.status}
                       </span>
-                    </div> */}
-                  {/* </div> */}
+                    </div>
+                  </div>
 
                   <div className="mt-4">
                     <label className="block text-sm font-semibold text-gray-600 mb-1">Purpose of Visit</label>
@@ -340,15 +350,14 @@ export default function PrintGatePass() {
                       {gatePass.purposeOfVisit}
                     </p>
                   </div>
-                </div>
+                </div> */}
               </div>
 
               {/* Photo Section */}
-              <div className="col-span-1">
+              <div className="max-w-[14rem]">
                 <div className="text-center">
-                  {/* <h3 className="text-lg font-bold text-gray-800 mb-4">VISITOR PHOTO</h3> */}
-                  <div className="border-2 border-gray-400 bg-white p-2 mb-4" style={{
-                    width: '100%',
+                  <div className="border-2 border-gray-400 ml-auto bg-white p-1 mb-4" style={{
+                    width: '10rem',
                     height: 'auto',
                     aspectRatio: '1 / 1.2',
                   }}>
@@ -370,32 +379,19 @@ export default function PrintGatePass() {
                       </div>
                     )}
                   </div>
-
-                  {/* QR Code Placeholder */}
-                  {/* <div className="border-2 border-dashed border-gray-400 bg-white p-4 rounded">
-                    <div className="w-24 h-24 mx-auto bg-gray-100 border border-gray-300 flex items-center justify-center">
-                      <div className="text-center text-gray-500">
-                        <svg className="mx-auto h-8 w-8 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-                        </svg>
-                        <p className="text-xs font-medium">QR CODE</p>
-                      </div>
-                    </div>
-                    <p className="text-xs text-gray-600 mt-2">#{gatePass.id.slice(-6)}</p>
-                  </div> */}
                 </div>
               </div>
             </div>
 
             {/* Security Section */}
-            <div className=" border-2 border-gray-300 rounded-lg p-6 mb-6">
+            <div className=" bordr-2 border-gray-300 rounded-lg pt-2">
               {/* <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">
                 SECURITY CHECKPOINT
               </h2> */}
 
-              <div className="grid grid-cols-3 gap-8">
+              <div className="grid grid-cols-2 gap-8">
                 <div className="text-center">
-                  <label className="block text-sm font-semibold text-gray-600 mb-2">TIME OUT</label>
+                  <label className="block text-sm font-semibold text-gray-600 ">TIME OUT</label>
                   <div className="border-b-2 border-gray-400 pb-2 min-h-[2rem] flex items-end justify-center">
                     {gatePass.timeOut ? (
                       <p className="text-xl font-bold text-gray-900">{formatTime(gatePass.timeOut)}</p>
@@ -406,18 +402,18 @@ export default function PrintGatePass() {
                 </div>
 
                 <div className="text-center">
-                  <label className="block text-sm font-semibold text-gray-600 mb-2">SECURITY OFFICER SIGNATURE</label>
+                  <label className="block text-sm font-semibold text-gray-600">SECURITY OFFICER SIGNATURE</label>
                   <div className="border-b-2 border-gray-400 pb-2 min-h-[2rem] flex items-end justify-center">
                     <p className="text-gray-500 italic"></p>
                   </div>
                 </div>
 
-                <div className="text-center">
+                {/* <div className="text-center">
                   <label className="block text-sm font-semibold text-gray-600 mb-2">EXIT DATE</label>
                   <div className="border-b-2 border-gray-400 pb-2 min-h-[2rem] flex items-end justify-center">
                     <p className="text-gray-500 italic"></p>
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
 

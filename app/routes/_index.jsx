@@ -39,7 +39,7 @@ export default function Index() {
 
               <div className="max-w-3xl mx-auto">
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  Welcome,please tap on button to check-in
+                  Welcome, please tap on button to check-in
                 </p>
               </div>
 
@@ -49,7 +49,7 @@ export default function Index() {
                     to="/gate-pass"
                     className="text-white/90 leading-[1] flex items-center w-fit gap-3 bg-black/90 hover:text-white backdrop-blur-sm hover:bg-black/50 px-[26px] py-[14px] rounded-xl text-[16px] font-medium transition-all duration-300 ease-in-out border border-white/10 hover:border-white/30 shadow-md hover:shadow-xl hover:scale-105"
                   >
-                    Create New Visitor Pass
+                    Create Visitor Pass
                     <svg
                       className="w-[24px] h-[24px] leading-[1]"
                       fill="none"

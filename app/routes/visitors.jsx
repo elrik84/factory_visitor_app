@@ -323,14 +323,14 @@ export default function Visitors() {
                   <tbody className="bg-card divide-y divide-border">
                     {gatePasses.map((gatePass) => (
                       <tr key={gatePass.id} className="hover:bg-muted/30 transition-colors">
-                        {/* <td className="px-6 py-4 whitespace-nowrap">
+                        <td className="px-6 py-4 whitespace-nowrap">
                           <div className="text-sm font-semibold text-foreground">
-                            #{gatePass.id.toString().padStart(6, '0')}
+                            #{String(gatePass.id).padStart(4, '0')}
                           </div>
                           <div className="text-sm text-muted-foreground">
                             {formatDate(gatePass.date)}
                           </div>
-                        </td> */}
+                        </td>
 
                         <td className="px-6 py-4">
                           <div className="flex items-center">

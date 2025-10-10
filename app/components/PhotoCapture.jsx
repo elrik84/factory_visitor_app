@@ -257,7 +257,7 @@ export default function PhotoCapture({ onPhotoCapture, currentPhoto }) {
                         <span className="text-gray-600">Capture Visitor Photo</span>
                     </button>
                     <p className="text-xs text-gray-500 text-center">
-                        Optional: Take a photo or upload an image (JPEG, PNG, WebP • Max 5MB)
+                        Take a photo or upload an image (JPEG, PNG, WebP • Max 5MB)
                     </p>
                 </div>
             )}
