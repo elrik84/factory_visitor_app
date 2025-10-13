@@ -5,6 +5,7 @@ import { Link, useLoaderData } from "@remix-run/react";
 import { getAdmin } from "~/session.server";
 import Navigation from "~/components/Navigation";
 import Hero from "../assets/images/hero.webp"
+import BannerLogo from "../assets/icons/logo.jpg"
 
 export const loader = async ({ request }) => {
   const admin = await getAdmin(request);
@@ -29,6 +30,7 @@ export default function Index() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 flex gap-4 items-center text-center py-24">
             <div className="text-left flex-1 space-y-6">
               <div className="space-y-2">
+                <img src={BannerLogo} className="w-auto h-16 mb-2" alt="" />
                 <p className="text-xl mb-5 md:text-2xl text-muted-foreground max-w-3xl mx-auto">
                   Sial Manufacturers
                 </p>

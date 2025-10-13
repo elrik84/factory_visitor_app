@@ -2,6 +2,7 @@ import { useLoaderData, Link } from "@remix-run/react";
 import { json } from "@remix-run/node";
 import { prisma } from "~/db.server";
 import { useEffect, useState } from "react";
+import Logo from "../assets/icons/logo.jpg";
 
 export const loader = async ({ params }) => {
   const gatePassId = parseInt(params.id, 10);
@@ -244,20 +245,11 @@ export default function PrintGatePass() {
             <div className="pb-4">
               <div className="flex justify-between items-start">
                 <div className="flex-1">
-                  <h1 className="text-[22px] font-bold text-gray-800 mb-2">VISITOR GATE PASS</h1>
-                  {/* <p className="text-sm text-gray-600 mt-1">Sial Manufacturers - Sandila, Uttar Pradesh</p> */}
-                  <div className=" text-gray-900 flex items-center gap-2 mb-2">
-                    <p className="text-sm font-medium">Gate Pass No.</p>
-                    <p className="text-sm font-bold">#{String(gatePass.id).padStart(4, '0')}</p>
-                  </div>
+                  <p className="text-[24px] text-gray-900 font-bold mt-1">Sial Manufacturers Pvt Ltd</p>
+                  <p className="text-sm text-gray-600 font-semibold mt-1">B-79, Phase II, Industrial Area Sandila - 241127, Distt. Hardoi</p>
                 </div>
                 <div className="text-right mt-2">
-                  {/* <div className=" text-gray-900 flex items-center gap-2 mb-2">
-                    <p className="text-sm font-medium">Gate Pass No.</p>
-                    <p className="text-xl font-bold">#{String(gatePass.id).padStart(4, '0')}</p>
-                  </div> */}
-                  <p className="text-sm text-gray-600">Date: {formatDate(gatePass.date)}</p>
-                  <p className="text-sm text-gray-600">Time: {formatTime(gatePass.timeIn)}</p>
+                  <img src={Logo} className="w-auto h-9" alt="sial manufacturers pvt ltd" />
                 </div>
               </div>
             </div>
@@ -267,13 +259,17 @@ export default function PrintGatePass() {
               {/* Visitor Information Section */}
               <div className="flex-1">
                 <div className="p-4 rounded-lg border border-gray-300 mb-6">
-                  <h2 className="text-[16px] font-bold text-gray-800 mb-4 border-b-1 border-gray-300">
-                    VISITOR INFORMATION
-                  </h2>
+                  <div className="flex gap-4">
+                    <h1 className="text-[18px] font-bold text-gray-800 mb-2">VISITOR GATE PASS</h1>
+                    <div className=" text-gray-900 flex items-center gap-2 mb-2">
+                      <p className="text-[17px] font-medium">(Gate Pass No.</p>
+                      <p className="text-[17px] font-bold">#{String(gatePass.id).padStart(4, '0')})</p>
+                    </div>
+                  </div>
 
                   <div className="grid grid-cols-2 gap-4 mb-4">
                     <div>
-                      <label className="block text-sm font-semibold text-gray-600 mb-1">Full Name</label>
+                      <label className="block text-sm font-semibold text-gray-600 mb-1">Visitor Name</label>
                       <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1 text-wrap">
                         {gatePass.visitor.fullName}
                       </p>
@@ -317,45 +313,12 @@ export default function PrintGatePass() {
                   </div>
 
                   <div className="mt-4">
-                    <label className="block text-sm font-semibold text-gray-600 mb-1">Purpose of Visit</label>
-                    <p className="text-lg text-gray-900 borde border-gray-300 pb-1">
+                    <label className="block text-sm font-semibold text-gray-600 mb-1">Purpose of Visit:</label>
+                    <p className="text-lg text-gray-900">
                       {gatePass.purposeOfVisit}
                     </p>
                   </div>
                 </div>
-
-                {/* don't uncomment commented section */}
-                {/* Visit Details Section */}
-                {/* <div className=" p-6 rounded-lg border border-gray-300">
-                  <h2 className="text-xl font-bold text-gray-800 mb-4 border-b-1 border-gray-300">
-                    VISIT DETAILS
-                  </h2>
-
-                  <div className="grid grid-cols-2 gap-4 mb-4">
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-600 mb-1">Person to Meet</label>
-                    <p className="text-lg font-bold text-gray-900 border-b border-gray-300 pb-1 text-wrap">
-                      {gatePass.personnel ? gatePass.personnel.name : 'N/A'}
-                    </p>
-                  </div>
-                  <div>
-                      <label className="block text-sm font-semibold text-gray-600 mb-1">Status</label>
-                      <span className={`inline-flex px-4 py-2 rounded-full text-sm font-bold ${gatePass.status === 'ACTIVE'
-                        ? 'bg-green-100 text-green-800 border border-green-300'
-                        : 'bg-gray-100 text-gray-800 border border-gray-300'
-                        }`}>
-                        {gatePass.status}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="mt-4">
-                    <label className="block text-sm font-semibold text-gray-600 mb-1">Purpose of Visit</label>
-                    <p className="text-lg text-gray-900 border-b border-gray-300 pb-1">
-                      {gatePass.purposeOfVisit}
-                    </p>
-                  </div>
-                </div> */}
               </div>
 
               {/* Photo Section */}
@@ -385,15 +348,16 @@ export default function PrintGatePass() {
                     )}
                   </div>
                 </div>
+
+                <div className="text-center mt-2">
+                  <p className="text-sm text-gray-800">Date: {formatDate(gatePass.date)}</p>
+                  <p className="text-sm text-gray-800">Time: {formatTime(gatePass.timeIn)}</p>
+                </div>
               </div>
             </div>
 
             {/* Security Section */}
             <div className=" bordr-2 border-gray-300 rounded-lg pt-2">
-              {/* <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">
-                SECURITY CHECKPOINT
-              </h2> */}
-
               <div className="grid grid-cols-3 gap-8">
                 <div className="text-center">
                   <label className="block text-sm font-semibold text-gray-600 ">TIME OUT</label>
@@ -421,30 +385,6 @@ export default function PrintGatePass() {
                 </div>
               </div>
             </div>
-
-            {/* Footer */}
-            {/* <div className="border-t-2 border-gray-300 pt-4">
-              <div className="bg-red-50 border border-red-300 rounded-lg p-4 mb-4">
-                <h3 className="text-lg font-bold text-red-800 mb-2">IMPORTANT INSTRUCTIONS:</h3>
-                <ul className="text-sm text-red-700 space-y-1">
-                  <li>• This gate pass must be returned to security upon exit</li>
-                  <li>• Visitors must be accompanied by authorized personnel at all times</li>
-                  <li>• Valid for single entry only on the date mentioned above</li>
-                  <li>• Lost passes must be reported immediately to security</li>
-                </ul>
-              </div>
-
-              <div className="flex justify-between items-center text-xs text-gray-500">
-                <div>
-                  <p><strong>Generated on:</strong> {new Date().toLocaleString('en-IN')}</p>
-                  <p><strong>System:</strong> Factory Visitor Management System v2.0</p>
-                </div>
-                <div className="text-right">
-                  <p><strong>Contact:</strong> info@sialmanufacturers.in</p>
-                  <p><strong>Emergency:</strong> +91-XXXX-XXXXXX</p>
-                </div>
-              </div>
-            </div> */}
           </div>
         </div>
       </div>

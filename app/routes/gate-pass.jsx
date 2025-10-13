@@ -104,11 +104,74 @@ export default function GatePass() {
   const navigation = useNavigation();
   const [capturedPhoto, setCapturedPhoto] = useState(null);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
+  const [idType, setIdType] = useState("");
+  const [mobileError, setMobileError] = useState("");
+  const [idNumberError, setIdNumberError] = useState("");
+  const [mobileNumber, setMobileNumber] = useState("");
+  const [idNumber, setIdNumber] = useState("");
 
   const isSubmitting = navigation.state === "submitting";
 
   const handlePhotoCapture = (photoData) => {
     setCapturedPhoto(photoData);
+  };
+
+  const handleMobileChange = (e) => {
+    const value = e.target.value.replace(/\D/g, ''); // Remove non-digits
+    if (value.length > 10) {
+      setMobileError("Mobile number cannot exceed 10 digits");
+      return;
+    }
+    setMobileNumber(value);
+    setMobileError("");
+  };
+
+  const getIdNumberLimits = (type) => {
+    switch (type) {
+      case "Aadhar Card":
+        return { min: 12, max: 12, name: "Aadhaar" };
+      case "PAN Card":
+        return { min: 10, max: 10, name: "PAN" };
+      case "Driving License":
+        return { min: 15, max: 16, name: "Driving License" };
+      case "Passport":
+        return { min: 8, max: 8, name: "Passport" };
+      case "Voter ID":
+        return { min: 10, max: 10, name: "Voter ID" };
+      default:
+        return null;
+    }
+  };
+
+  const handleIdNumberChange = (e) => {
+    const value = e.target.value.replace(/\D/g, ''); // Remove non-digits for most ID types
+    const limits = getIdNumberLimits(idType);
+    
+    if (!limits) {
+      setIdNumber(value);
+      setIdNumberError("");
+      return;
+    }
+
+    if (value.length > limits.max) {
+      setIdNumberError(`${limits.name} number cannot exceed ${limits.max} digits`);
+      return;
+    }
+
+    setIdNumber(value);
+    
+    if (value.length > 0 && value.length < limits.min) {
+      setIdNumberError(`${limits.name} number must be ${limits.min === limits.max ? limits.min : `${limits.min}-${limits.max}`} digits`);
+    } else {
+      setIdNumberError("");
+    }
+  };
+
+  const handleIdTypeChange = (e) => {
+    const newIdType = e.target.value;
+    setIdType(newIdType);
+    setIdNumber("");
+    setIdNumberError("");
   };
 
   return (
@@ -130,7 +193,7 @@ export default function GatePass() {
         <div className="bg-gradient-to-b from-background to-muted/20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
             <div className="text-center space-y-4">
-              <div className="space-y-2"> 
+              <div className="space-y-2">
                 <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
                   Create Gate Pass
                 </h1>
@@ -194,10 +257,10 @@ export default function GatePass() {
                 </div>
               </div>
 
-              {/* Full Name */}
+              {/* Visitor Name */}
               <div className="space-y-2">
                 <label htmlFor="fullName" className="text-sm font-medium text-foreground">
-                  Full Name *
+                  Visitor Name *
                 </label>
                 <input
                   type="text"
@@ -222,12 +285,14 @@ export default function GatePass() {
                   id="mobileNumber"
                   name="mobileNumber"
                   required
+                  value={mobileNumber}
+                  onChange={handleMobileChange}
                   pattern="[0-9]{10}"
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   placeholder="10-digit mobile number"
                 />
-                {actionData?.errors?.mobileNumber && (
-                  <p className="text-sm text-destructive">{actionData.errors.mobileNumber}</p>
+                {(mobileError || actionData?.errors?.mobileNumber) && (
+                  <p className="text-sm text-destructive">{mobileError || actionData.errors.mobileNumber}</p>
                 )}
               </div>
 
@@ -241,6 +306,8 @@ export default function GatePass() {
                     id="identificationType"
                     name="identificationType"
                     required
+                    value={idType}
+                    onChange={handleIdTypeChange}
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <option value="">Select ID Type</option>
@@ -259,18 +326,21 @@ export default function GatePass() {
                 {/* ID Number */}
                 <div className="space-y-2">
                   <label htmlFor="identificationNumber" className="text-sm font-medium text-foreground">
-                    ID Number
+                    ID Number {idType && idType !== "None" && "*"}
                   </label>
                   <input
                     type="text"
                     id="identificationNumber"
                     name="identificationNumber"
-                    // required
+                    disabled={idType === "None"}
+                    required={idType !== "None"}
+                    value={idNumber}
+                    onChange={handleIdNumberChange}
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                    placeholder="Enter ID number"
+                    placeholder={idType && idType !== "None" ? `Enter ${getIdNumberLimits(idType)?.name || "ID"} number` : "Enter ID number"}
                   />
-                  {actionData?.errors?.identificationNumber && (
-                    <p className="text-sm text-destructive">{actionData.errors.identificationNumber}</p>
+                  {(idNumberError || actionData?.errors?.identificationNumber) && (
+                    <p className="text-sm text-destructive">{idNumberError || actionData.errors.identificationNumber}</p>
                   )}
                 </div>
               </div>
